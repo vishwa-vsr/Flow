@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [10.1.1.3] - 2026-10-13
+
+### Changed
+- **Circular Checkboxes & Modern Category Cards**: Upgraded category selection cards and settings checkboxes to modern circular checkboxes with category-matched colors, removed redundant dot icons, added soft colored outlines with active glows, and eliminated hover jitter for a rock-solid feel.
+- **Fixed & Standardized Goal Countdown**: Corrected countdown timer formatting across all 11 supported languages, resolving grammar issues and directional mistranslations in French, Korean, and Russian.
+- **Corrected Chinese Localization**: Merged community translation updates for Simplified and Traditional Chinese (Taiwan & Hong Kong) covering 366 UI strings and terms ([#13](https://github.com/vishwa-vsr/Flow/pull/13) by [@yohumi23](https://github.com/yohumi23)).
+
 ## [10.1.1.2] - 2026-09-23
 
 ### Changed
