@@ -27,11 +27,11 @@
   };
 
   root.DEFAULT_CAT_EMOJI = {
-    productivity: "💻",
-    learning: "📚",
-    distraction: "⚡",
-    communication: "💬",
-    uncategorized: "❓",
+    productivity: "",
+    learning: "",
+    distraction: "",
+    communication: "",
+    uncategorized: "",
   };
 
   root.CAT_COLORS = { ...root.DEFAULT_CAT_COLORS };
@@ -44,7 +44,7 @@
       root.CAT_META[k] = {
         label: root.CAT_LABELS[k],
         color: root.CAT_COLORS[k],
-        emoji: root.CAT_EMOJI[k],
+        emoji: "",
       };
     }
   };
@@ -60,7 +60,6 @@
         if (key === "uncategorized" || key === "all") continue;
         if (meta && typeof meta === "object") {
           if (meta.label && typeof meta.label === "string") root.CAT_LABELS[key] = meta.label.trim();
-          if (meta.emoji && typeof meta.emoji === "string") root.CAT_EMOJI[key] = meta.emoji.trim();
           if (meta.color && typeof meta.color === "string") root.CAT_COLORS[key] = meta.color.trim();
         }
       }
@@ -79,8 +78,7 @@
   };
 
   root.getCatEmoji = function (key) {
-    if (root.CAT_EMOJI && root.CAT_EMOJI[key]) return root.CAT_EMOJI[key];
-    return "🏷️";
+    return "";
   };
 
   root.getCatColor = function (key) {

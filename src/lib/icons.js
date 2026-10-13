@@ -54,11 +54,6 @@
     };
 
     const EMOJIS = {
-        'productivity': '💻',
-        'learning': '📚',
-        'communication': '💬',
-        'distraction': '⚡',
-        'uncategorized': '❓',
         'allSites': '🌍',
         'tomato': '🍅',
         'star': '⭐',

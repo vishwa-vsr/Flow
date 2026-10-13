@@ -1607,23 +1607,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ Отвлечение",
+    "message": "Отвлечение",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 Производительность",
+    "message": "Производительность",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚 Обучение",
+    "message": "Обучение",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 Общение",
+    "message": "Общение",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ Без категории",
+    "message": "Без категории",
     "description": "Category choice."
   },
   "assignCategoryDesc": {

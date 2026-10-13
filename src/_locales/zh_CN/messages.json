@@ -1671,23 +1671,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ 分散注意力",
+    "message": "分散注意力",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 高效活动",
+    "message": "高效活动",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚学习",
+    "message": "学习",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 通讯",
+    "message": "通讯",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ 未分类",
+    "message": "未分类",
     "description": "Category choice."
   },
   "assignCategoryDesc": {

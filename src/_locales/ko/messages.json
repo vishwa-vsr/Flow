@@ -1607,23 +1607,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ 산만함",
+    "message": "산만함",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 생산성",
+    "message": "생산성",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚 학습",
+    "message": "학습",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 커뮤니케이션",
+    "message": "커뮤니케이션",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ 분류되지 않음",
+    "message": "분류되지 않음",
     "description": "Category choice."
   },
   "assignCategoryDesc": {

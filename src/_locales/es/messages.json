@@ -1670,23 +1670,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ Distracción",
+    "message": "Distracción",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 Productividad",
+    "message": "Productividad",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚 Aprendizaje",
+    "message": "Aprendizaje",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 Comunicación",
+    "message": "Comunicación",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ Sin categoría",
+    "message": "Sin categoría",
     "description": "Category choice."
   },
   "assignCategoryDesc": {

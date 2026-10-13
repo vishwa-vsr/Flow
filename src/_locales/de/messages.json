@@ -1621,23 +1621,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ Ablenkung",
+    "message": "Ablenkung",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 Produktivität",
+    "message": "Produktivität",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚 Lernen",
+    "message": "Lernen",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 Kommunikation",
+    "message": "Kommunikation",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ Unkategorisiert",
+    "message": "Unkategorisiert",
     "description": "Category choice."
   },
   "assignCategoryDesc": {
