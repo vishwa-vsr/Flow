@@ -978,7 +978,7 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                     const rawTabDom = uObj.searchParams.get("d") || uObj.searchParams.get("domain");
                     if (rawTabDom) {
                         const tabDom = safeAtob(rawTabDom);
-                        let ruleDom = Object.keys(i).find(domain => tabDom === domain || tabDom.endsWith("." + domain));
+                        let ruleDom = Object.keys(i).find(domain => tabDom && (tabDom === domain || tabDom.endsWith("." + domain)));
                         if (ruleDom) {
                             let redirectUrl = i[ruleDom];
                             if (redirectUrl.startsWith(BLOCKED_PAGE)) {
@@ -2883,7 +2883,7 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
                     for (const tab of tabs) {
                         if (tab.id && tab.url) {
                             const tabDom = domain(tab.url);
-                            if (tabDom === dom || tabDom.endsWith("." + dom)) {
+                            if (tabDom && (tabDom === dom || tabDom.endsWith("." + dom))) {
                                 if (CSS_MAP[ruleId]) {
                                     if (enabled) {
                                         await chrome.scripting.insertCSS({ target: { tabId: tab.id }, css: CSS_MAP[ruleId], origin: "USER" }).catch(() => { });
