@@ -311,7 +311,18 @@
     }
   },
   "hLeft": {
-    "message": "왼쪽"
+    "message": "$h$시간 $m$분 남음",
+    "description": "Hours and minutes remaining. Example: 0h 15m left.",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "0"
+      },
+      "m": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
   },
   "blockedPageTitle": {
     "message": "차단됨 — 흐름",

@@ -693,9 +693,9 @@ async function loadWeeklyGoal() {
     if (e && e.goalHours || 0) {
         $("goal-section") && ($("goal-section").style.display = "block");
         var a = Math.min(1, s > 0 ? t / s : 0);
-        $("goal-fill") && ($("goal-fill").style.width = Math.round(100 * a) + "%", $("goal-fill").style.background = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-pct") && ($("goal-pct").textContent = a >= 1 ? "🏆" : Math.round(100 * a) + "%", $("goal-pct").style.color = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-done") && ($("goal-done").textContent = Math.floor(t / 3600) + "h " + Math.floor(t % 3600 / 60) + "m done");
+        $("goal-fill") && ($("goal-fill").style.width = Math.round(100 * a) + "%", $("goal-fill").style.background = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-pct") && ($("goal-pct").textContent = a >= 1 ? "🏆" : Math.round(100 * a) + "%", $("goal-pct").style.color = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-done") && ($("goal-done").textContent = t_("goalDone", [String(Math.floor(t / 3600)), String(Math.floor(t % 3600 / 60))]));
         var n = Math.max(0, s - t);
-        $("goal-target") && ($("goal-target").textContent = a >= 1 ? t_("goalHit") : Math.floor(n / 3600) + "h " + Math.floor(n % 3600 / 60) + "m " + t_("hLeft").split('$')[0])
+        $("goal-target") && ($("goal-target").textContent = a >= 1 ? t_("goalHit") : t_("hLeft", [String(Math.floor(n / 3600)), String(Math.floor(n % 3600 / 60))]));
     } else $("goal-section") && ($("goal-section").style.display = "none");
 }
 

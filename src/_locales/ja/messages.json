@@ -325,7 +325,7 @@
     }
   },
   "hLeft": {
-    "message": "$h$h $m$m left",
+    "message": "残り $h$時間 $m$分",
     "description": "Hours and minutes remaining. Example: 0h 15m left.",
     "placeholders": {
       "h": {

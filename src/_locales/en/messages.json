@@ -311,7 +311,18 @@
     }
   },
   "hLeft": {
-    "message": "left"
+    "message": "$h$h $m$m left",
+    "description": "Hours and minutes remaining. Example: 0h 15m left.",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "0"
+      },
+      "m": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
   },
   "blockedPageTitle": {
     "message": "Blocked — Flow",
