@@ -580,9 +580,9 @@
               <div
                 style="font-size:11px; font-weight:800; color:var(--tx3); text-transform:uppercase; margin-bottom:4px; grid-column:1/-1; letter-spacing:0.08em;" data-i18n="countTowardsGoals">
                 Count Towards Goals</div>
-              <label class="goal-cb-lbl"><input type="checkbox" class="goal-cb-cat" value="productivity"> 💻 <span data-i18n="catProductivity">Productivity</span></label>
-              <label class="goal-cb-lbl"><input type="checkbox" class="goal-cb-cat" value="learning"> 📚 <span data-i18n="catLearning">Learning</span></label>
-              <label class="goal-cb-lbl"><input type="checkbox" class="goal-cb-cat" value="communication"> 💬 <span data-i18n="catCommunication">Communication</span></label>
+              <label class="goal-cb-lbl cat-card" style="--cat-color:var(--green); --cat-bg:rgba(5,213,129,0.1); --cat-bd-soft:rgba(5,213,129,0.35);"><input type="checkbox" class="goal-cb-cat circular-cb" value="productivity" style="--cb-color:var(--green);"> <span data-i18n="catProductivity">Productivity</span></label>
+              <label class="goal-cb-lbl cat-card" style="--cat-color:var(--purple); --cat-bg:rgba(168,85,247,0.1); --cat-bd-soft:rgba(168,85,247,0.35);"><input type="checkbox" class="goal-cb-cat circular-cb" value="learning" style="--cb-color:var(--purple);"> <span data-i18n="catLearning">Learning</span></label>
+              <label class="goal-cb-lbl cat-card" style="--cat-color:var(--blue); --cat-bg:rgba(92,156,252,0.1); --cat-bd-soft:rgba(92,156,252,0.35);"><input type="checkbox" class="goal-cb-cat circular-cb" value="communication" style="--cb-color:var(--blue);"> <span data-i18n="catCommunication">Communication</span></label>
             </div>
 
             <button class="bs" id="btn-save-goals" type="button" style="width:100%;margin-bottom:16px" data-i18n="saveGoals">Save Goals</button>
@@ -1426,11 +1426,11 @@
               <div>
                 <label for="mon-cat" class="slbl" style="margin-bottom:8px; display:block;" data-i18n="category">Category</label>
                 <select id="mon-cat" class="sel" style="width:100%">
-                  <option value="distraction" data-i18n="optDistraction">⚡ Distraction</option>
-                  <option value="productivity" data-i18n="optProductivity">💻 Productivity</option>
-                  <option value="learning" data-i18n="optLearning">📚 Learning</option>
-                  <option value="communication" data-i18n="optCommunication">💬 Communication</option>
-                  <option value="uncategorized" data-i18n="optUncategorized">❓ Uncategorized</option>
+                  <option value="distraction" data-i18n="optDistraction">Distraction</option>
+                  <option value="productivity" data-i18n="optProductivity">Productivity</option>
+                  <option value="learning" data-i18n="optLearning">Learning</option>
+                  <option value="communication" data-i18n="optCommunication">Communication</option>
+                  <option value="uncategorized" data-i18n="optUncategorized">Uncategorized</option>
                 </select>
               </div>
               <div style="font-size:13px; color:var(--tx2);" data-i18n="assignCategoryDesc">This assigns a category for statistics without blocking the
@@ -1522,13 +1522,13 @@
             <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="rulesConfiguration">Rules Configuration</label>
             <div style="display:flex; flex-direction:column; gap:12px">
               <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px; border:1px solid var(--bd); border-radius:12px; background:var(--bg3)">
-                <input type="checkbox" id="p-mode-focus" style="width:20px; height:20px" />
+                <input type="checkbox" id="p-mode-focus" class="circular-cb" style="width:20px; height:20px" />
                 <span style="font-weight:700; font-size:15px" data-i18n="focusMode">Focus Mode</span>
               </label>
 
               <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
                 <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-limit" style="width:20px; height:20px" />
+                  <input type="checkbox" id="p-mode-limit" class="circular-cb" style="width:20px; height:20px" />
                   <span style="font-weight:700; font-size:15px" data-i18n="dailyTimeLimit">Daily time limit</span>
                 </label>
                 <div id="pf-tl" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
@@ -1539,7 +1539,7 @@
 
               <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
                 <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-session" style="width:20px; height:20px" />
+                  <input type="checkbox" id="p-mode-session" class="circular-cb" style="width:20px; height:20px" />
                   <span style="font-weight:700; font-size:15px" data-i18n="perSessionLimit">Per-Session Limit</span>
                 </label>
                 <div id="pf-session" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
@@ -1559,7 +1559,7 @@
 
               <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
                 <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-schedule" style="width:20px; height:20px" />
+                  <input type="checkbox" id="p-mode-schedule" class="circular-cb" style="width:20px; height:20px" />
                   <span style="font-weight:700; font-size:15px" data-i18n="scheduleBased">Schedule based</span>
                 </label>
                 <div id="pf-sc" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
@@ -1571,7 +1571,7 @@
 
               <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
                 <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-cooldown" style="width:20px; height:20px" />
+                  <input type="checkbox" id="p-mode-cooldown" class="circular-cb" style="width:20px; height:20px" />
                   <span style="font-weight:700; font-size:15px" data-i18n="cooldownSite">Cool-down site</span>
                 </label>
                 <div id="pf-cd" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">

@@ -1746,6 +1746,65 @@
       margin-top: 12px
     }
 
+    /* Reusable Circular Checkboxes */
+    input[type="checkbox"].circular-cb,
+    .c-checkbox-lbl input[type="checkbox"],
+    .goal-cb-lbl input[type="checkbox"],
+    .p-day-cb,
+    .nsched-day,
+    #p-mode-focus,
+    #p-mode-limit,
+    #p-mode-session,
+    #p-mode-schedule,
+    #p-mode-cooldown {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50% !important;
+      border: 2px solid var(--bd2) !important;
+      background-color: transparent !important;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+      outline: none;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    input[type="checkbox"].circular-cb:hover,
+    .c-checkbox-lbl input[type="checkbox"]:hover,
+    .goal-cb-lbl input[type="checkbox"]:hover,
+    .p-day-cb:hover,
+    .nsched-day:hover,
+    #p-mode-focus:hover,
+    #p-mode-limit:hover,
+    #p-mode-session:hover,
+    #p-mode-schedule:hover,
+    #p-mode-cooldown:hover {
+      border-color: var(--tx3) !important;
+    }
+
+    input[type="checkbox"].circular-cb:checked,
+    .c-checkbox-lbl input[type="checkbox"]:checked,
+    .goal-cb-lbl input[type="checkbox"]:checked,
+    .p-day-cb:checked,
+    .nsched-day:checked,
+    #p-mode-focus:checked,
+    #p-mode-limit:checked,
+    #p-mode-session:checked,
+    #p-mode-schedule:checked,
+    #p-mode-cooldown:checked {
+      background-color: var(--cb-color, var(--green)) !important;
+      border-color: var(--cb-color, var(--green)) !important;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.75 8.25L6.5 11L12.25 5' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      background-size: 11px 11px !important;
+    }
+
     .c-checkbox-lbl {
       display: flex;
       align-items: center;
@@ -1757,24 +1816,71 @@
       background: var(--bg3);
       border-radius: 8px;
       border: 1px solid var(--bd2);
-      transition: var(--trans)
+      transition: var(--trans);
+      user-select: none;
     }
 
     .c-checkbox-lbl:hover {
-      background: var(--bg4)
+      background: var(--bg4);
     }
 
-    .c-checkbox-lbl input {
-      accent-color: var(--green);
-      width: 16px;
-      height: 16px;
-      cursor: pointer
+    /* Category Card Styling (Heatmap modal & Goals) */
+    .c-checkbox-lbl.cat-card,
+    .goal-cb-lbl.cat-card {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: 1.5px solid var(--cat-bd-soft, var(--bd)) !important;
+      border-radius: 12px !important;
+      background: var(--bg3) !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      user-select: none;
+    }
+
+    .c-checkbox-lbl.cat-card:hover,
+    .goal-cb-lbl.cat-card:hover {
+      border-color: var(--cat-color) !important;
+      background: var(--bg4) !important;
+      transform: translateY(-1px);
+    }
+
+    .c-checkbox-lbl.cat-card:has(input:checked),
+    .goal-cb-lbl.cat-card:has(input:checked) {
+      border-color: var(--cat-color) !important;
+      background: var(--cat-bg, rgba(255, 255, 255, 0.08)) !important;
+      color: var(--tx) !important;
+      box-shadow: 0 0 14px var(--cat-bg, rgba(255, 255, 255, 0.06)) !important;
+    }
+
+    html.light .c-checkbox-lbl.cat-card,
+    html.light .goal-cb-lbl.cat-card {
+      border-color: var(--cat-bd-soft, rgba(0, 0, 0, 0.15)) !important;
+      background: #ffffff !important;
+    }
+
+    html.light .c-checkbox-lbl.cat-card:hover,
+    html.light .goal-cb-lbl.cat-card:hover {
+      border-color: var(--cat-color) !important;
+      background: #f8fafc !important;
+    }
+
+    html.light .c-checkbox-lbl.cat-card:has(input:checked),
+    html.light .goal-cb-lbl.cat-card:has(input:checked) {
+      border-color: var(--cat-color) !important;
+      background: var(--cat-bg, rgba(0, 0, 0, 0.04)) !important;
+      color: #0c0a09 !important;
+      box-shadow: 0 0 10px var(--cat-bg, transparent) !important;
     }
 
     .fbtn.skip {
       background: var(--amber-bg);
       color: var(--amber);
-      border: 1px solid rgba(246, 184, 70, 0.2)
+      border: 1px solid rgba(246, 184, 70, 0.2);
     }
 
     .fbtn.skip:hover {
@@ -1848,13 +1954,6 @@
     html.light .free-hour-card:hover {
       background: rgba(0, 0, 0, 0.02) !important;
       border-color: var(--bd2) !important;
-    }
-
-    .goal-cb-lbl input {
-      accent-color: var(--green);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
     }
 
     /* FF v6.7: advanced tweaks grid alignment fix */

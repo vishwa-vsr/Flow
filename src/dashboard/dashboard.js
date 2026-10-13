@@ -1,5 +1,5 @@
 import { uid, sanitizeDomain, formatTime12 } from "./modules/utils-helpers.js";
-import { getPresetName, catColor, catEmoji, catLabel, allCats, isDefaultSiteHidden } from "./modules/category-helpers.js";
+import { getPresetName, catColor, catLabel, allCats, isDefaultSiteHidden } from "./modules/category-helpers.js";
 import { showEditPresetModal as showEditPresetModalModule } from "./modules/preset-editor.js";
 import { updDots, showPass, checkGate, promptPinIfEnabled, requirePin, initPinEventListeners } from "./modules/pin-security.js";
 
@@ -797,11 +797,9 @@ function renderCatSquares() {
         var n = "all" === a,
             i = n ? {
                 label: t_("allSites") || "All Sites",
-                emoji: "🌍",
                 color: "var(--tx)"
             } : {
                 label: catLabel(a, !1),
-                emoji: catEmoji(a),
                 color: CAT_COLORS[a] || "#555"
             },
             s = 0;
@@ -845,7 +843,6 @@ function openEditCategoryModal(catKey) {
     if (existing) existing.remove();
 
     const currentLabel = CAT_LABELS[catKey] || catKey;
-    const currentEmoji = CAT_EMOJI[catKey] || "🏷️";
     const currentColor = CAT_COLORS[catKey] || "#05D581";
 
     const overlay = document.createElement("div");
@@ -1227,7 +1224,6 @@ function renderCategories() {
             var n = document.createElement("div");
             const totalCountStr = t[a].length === 1 ? (t_("siteCountSingle", ["1"]) || "1 site") : (t_("siteCountPlural", [String(t[a].length)]) || `${t[a].length} sites`);
             const catLabelStr = (typeof getCatLabel === "function" ? getCatLabel(a) : (catLabel(a, !1) || a));
-            const catEmojiStr = (typeof getCatEmoji === "function" ? getCatEmoji(a) : (catEmoji(a) || "🏷️"));
             n.className = "card card-spacious", n.style.marginBottom = "16px";
             setSafeHTML(n, `
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bd); padding-bottom:16px; margin-bottom:16px;">
@@ -1711,13 +1707,18 @@ async function renderInsights() {
                   <div>
                     <label class="slbl" style="display:block;margin-bottom:var(--space-xs);">${t_("focusCategories") || "Focus Categories"}</label>
                     <div class="c-checkbox-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
-                      ${["productivity", "learning", "communication", "distraction", "uncategorized"].map(c => `
-                        <label class="c-checkbox-lbl" style="padding:10px;font-size:13px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--bd);border-radius:10px;background:var(--bg3);">
-                          <input type="checkbox" class="hm-cat-cb" value="${c}" ${goalCats.includes(c) ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;"/>
-                          <span style="width:8px;height:8px;border-radius:50%;background:${catColor(c)};flex-shrink:0;"></span>
+                      ${["productivity", "learning", "communication", "distraction", "uncategorized"].map(c => {
+                        const col = catColor(c);
+                        const isChecked = goalCats.includes(c);
+                        const bgSoft = (typeof hexToRgba === "function") ? hexToRgba(col, 0.1) : "rgba(255,255,255,0.06)";
+                        const bdSoft = (typeof hexToRgba === "function") ? hexToRgba(col, 0.35) : "var(--bd2)";
+                        return `
+                        <label class="c-checkbox-lbl cat-card" data-cat="${c}" style="--cat-color:${col}; --cat-bg:${bgSoft}; --cat-bd-soft:${bdSoft};">
+                          <input type="checkbox" class="hm-cat-cb circular-cb" value="${c}" ${isChecked ? 'checked' : ''} style="--cb-color:${col};"/>
                           <span>${catLabel(c, false)}</span>
                         </label>
-                      `).join('')}
+                      `;
+                      }).join('')}
                     </div>
                     <div style="font-size:12px;color:var(--tx3);">${t_("selectFocusCatsDesc") || "Select which categories count towards your daily Focus Time."}</div>
                   </div>
@@ -3766,6 +3767,15 @@ async function loadWeeklyGoalSettings() {
         if (lbl) {
             const catKey = cb.value;
             const label = catLabel(catKey, false);
+            const col = catColor(catKey);
+            const bgSoft = (typeof hexToRgba === "function") ? hexToRgba(col, 0.1) : "rgba(255,255,255,0.06)";
+            const bdSoft = (typeof hexToRgba === "function") ? hexToRgba(col, 0.35) : "var(--bd2)";
+            lbl.classList.add("cat-card");
+            lbl.style.setProperty("--cat-color", col);
+            lbl.style.setProperty("--cat-bg", bgSoft);
+            lbl.style.setProperty("--cat-bd-soft", bdSoft);
+            cb.classList.add("circular-cb");
+            cb.style.setProperty("--cb-color", col);
             lbl.innerHTML = "";
             lbl.appendChild(cb);
             const txtNode = document.createTextNode(` ${label}`);

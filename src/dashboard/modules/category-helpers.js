@@ -32,11 +32,7 @@ export function catColor(e) {
 }
 
 export function catEmoji(e) {
-    if (typeof getCatEmoji === "function") return getCatEmoji(e);
-    const emojis = (typeof CAT_EMOJI !== "undefined" && CAT_EMOJI) ? CAT_EMOJI : null;
-    const meta = (typeof CAT_META !== "undefined" && CAT_META) ? CAT_META : {};
-    if (emojis && emojis[e]) return emojis[e];
-    return (meta[e] || { emoji: "🏷️" }).emoji || "🏷️";
+    return "";
 }
 
 export function catLabel(e, t) {
