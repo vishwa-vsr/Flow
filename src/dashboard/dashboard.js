@@ -5642,7 +5642,7 @@ if ($("file-migrate-wt")) $("file-migrate-wt").addEventListener("change", async 
     .pb-cat-row:hover:not(.is-disabled) {
       border-color: var(--bd3) !important;
       background: var(--bg4) !important;
-      transform: translateY(-1px) !important;
+      transform: none !important;
     }
     .pb-cat-row:has(input:checked) {
       background: var(--green-bg) !important;

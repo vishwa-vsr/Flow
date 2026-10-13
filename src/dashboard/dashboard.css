@@ -1846,7 +1846,7 @@
     .goal-cb-lbl.cat-card:hover {
       border-color: var(--cat-color) !important;
       background: var(--bg4) !important;
-      transform: translateY(-1px);
+      transform: none !important;
     }
 
     .c-checkbox-lbl.cat-card:has(input:checked),
