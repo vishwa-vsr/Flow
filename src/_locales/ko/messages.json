@@ -3143,5 +3143,11 @@
   },
   "enterNewPin": {
     "message": "새로운 4~6자리 PIN을 입력하세요"
+  },
+  "analyticsLocked": {
+    "message": "분석이 잠겼습니다"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "분석을 보려면 6자리 PIN을 입력하세요."
   }
 }

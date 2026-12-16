@@ -3143,5 +3143,11 @@
   },
   "enterNewPin": {
     "message": "Введите новый PIN-код из 4–6 цифр"
+  },
+  "analyticsLocked": {
+    "message": "Аналитика заблокирована"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "Введите шестизначный PIN-код для просмотра аналитики."
   }
 }

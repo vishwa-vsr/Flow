@@ -107,10 +107,25 @@
               s.dataRetentionDays = typeof s.dataRetentionDays === "number" ? s.dataRetentionDays : 365;
               s.autoBackupEnabled = typeof s.autoBackupEnabled === "boolean" ? s.autoBackupEnabled : false;
               s.showIdleBadge = typeof s.showIdleBadge === "boolean" ? s.showIdleBadge : false;
-              s.lockPrivacy = typeof s.lockPrivacy === "boolean" ? s.lockPrivacy : true;
-              s.lockAdjustTime = typeof s.lockAdjustTime === "boolean" ? s.lockAdjustTime : true;
-              const lockFlags = ["lockDash", "lockSettings", "lockStop", "lockRules", "lockFreetime", "lockDanger", "lockTweaks", "lockFocusScheds", "lockFocusPresets", "lockPrivacy", "lockAdjustTime"];
-              lockFlags.forEach(f => { s[f] = typeof s[f] === "boolean" ? s[f] : (f !== "lockDash" && f !== "lockSettings"); });
+              const lockFlags = [
+                "lockDash",
+                "lockSettings",
+                "lockAnalytics",
+                "lockStop",
+                "lockRules",
+                "lockFreetime",
+                "lockDanger",
+                "lockTweaks",
+                "lockFocusScheds",
+                "lockFocusPresets",
+                "lockPrivacy",
+                "lockAdjustTime"
+              ];
+              lockFlags.forEach(f => {
+                s[f] = typeof s[f] === "boolean"
+                  ? s[f]
+                  : (f !== "lockDash" && f !== "lockSettings" && f !== "lockAnalytics");
+              });
               data.settings = s;
             }
             _syncCache = { ...(_syncCache || {}), ...data };

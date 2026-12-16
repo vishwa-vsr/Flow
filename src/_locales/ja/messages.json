@@ -3181,5 +3181,11 @@
   },
   "enterNewPin": {
     "message": "新しい4〜6桁のPINを入力してください"
+  },
+  "analyticsLocked": {
+    "message": "分析はロックされています"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "分析を表示するには6桁のPINを入力してください。"
   }
 }

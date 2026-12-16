@@ -3143,5 +3143,11 @@
   },
   "enterNewPin": {
     "message": "Enter your new 4-6 digit PIN"
+  },
+  "analyticsLocked": {
+    "message": "Analytics Locked"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "Enter your 6-digit PIN to view analytics."
   }
 }

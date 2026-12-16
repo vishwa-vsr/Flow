@@ -3143,5 +3143,11 @@
   },
   "enterNewPin": {
     "message": "Entrez votre nouveau code PIN à 4–6 chiffres"
+  },
+  "analyticsLocked": {
+    "message": "Statistiques verrouillées"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "Saisissez votre code PIN à 6 chiffres pour voir les statistiques."
   }
 }

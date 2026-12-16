@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fixed & Standardized Goal Countdown**: Corrected countdown timer formatting across all 11 supported languages, resolving grammar issues and directional mistranslations in French, Korean, and Russian.
 - **Corrected Chinese Localization**: Merged community translation updates for Simplified and Traditional Chinese (Taiwan & Hong Kong) covering 366 UI strings and terms ([#13](https://github.com/vishwa-vsr/Flow/pull/13) by [@yohumi23](https://github.com/yohumi23)).
 
+### Fixed
+- **PIN Locks & Saving**: Fixed Analytics and Settings lock switches turning back off after closing Flow, made lock switches save right away, added real PIN locks for the Analytics and Settings tabs (plus popup timer edits and Privacy Mode), removed the unused `+5m` switch, and restored missing lock switches.
+- **Internal Browser Tabs**: Fixed a background error on internal browser pages with no website address.
+
 ## [10.1.1.2] - 2026-09-23
 
 ### Changed

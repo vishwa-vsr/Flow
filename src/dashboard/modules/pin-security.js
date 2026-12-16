@@ -48,11 +48,19 @@ export async function checkGate() {
     }
 }
 
-export async function promptPinIfEnabled(key) {
+const OPT_IN_LOCKS = new Set(["lockSettings", "lockAnalytics", "lockDash"]);
+
+export async function promptPinIfEnabled(key, titleText, descText) {
     const tr = (typeof t_ === "function") ? t_ : (k => k);
     const fetchSync = (typeof gSync === "function") ? gSync : (async () => ({}));
     var t = (await fetchSync(["settings"])).settings || {};
-    return !t.passcodeHash || !1 === t[key] || await showPass(!0, tr("verificationRequired") || "Verification Required", tr("enterPinToPerformAction") || "Enter your PIN to perform this action.");
+    const isLocked = OPT_IN_LOCKS.has(key) ? t[key] === true : t[key] !== false;
+    if (!t.passcodeHash || !isLocked) return true;
+    return await showPass(
+        true,
+        titleText || tr("verificationRequired") || "Verification Required",
+        descText || tr("enterPinToPerformAction") || "Enter your PIN to perform this action."
+    );
 }
 
 export async function requirePin(titleText, descText) {
@@ -72,7 +80,11 @@ export function initPinEventListeners() {
     if (pccancel) {
         pccancel.onclick = () => {
             if ($("pcOverlay")) $("pcOverlay").classList.add("hide");
-            if (pcRes) pcRes(false);
+            if (pcRes) {
+                const resolve = pcRes;
+                pcRes = null;
+                resolve(false);
+            }
         };
     }
 
@@ -110,7 +122,11 @@ export function initPinEventListeners() {
                         await saveSync({ settings });
                     }
                     if ($("pcOverlay")) $("pcOverlay").classList.add("hide");
-                    if (pcRes) pcRes(true);
+                    if (pcRes) {
+                        const resolve = pcRes;
+                        pcRes = null;
+                        resolve(true);
+                    }
                 } else {
                     if ($("pcerr")) $("pcerr").classList.remove("hide");
                     pcBuf = "";

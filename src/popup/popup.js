@@ -63,7 +63,11 @@ function updDots() {
 }
 async function promptPinIfEnabled(e) {
     var t = await gSync(["settings"]);
-    return !t.settings?.passcodeHash || !1 === t.settings[e] || await showPass()
+    const settings = t.settings || {};
+    const isOptIn = e === "lockSettings" || e === "lockAnalytics" || e === "lockDash";
+    const isLocked = isOptIn ? settings[e] === true : settings[e] !== false;
+    if (!settings.passcodeHash || !isLocked) return true;
+    return await showPass();
 }
 
 document.addEventListener("keydown", e => {
@@ -808,6 +812,7 @@ $("p-close-focus") && $("p-close-focus").addEventListener("click", () => {
     $("focus-set-panel") && ($("focus-set-panel").style.display = "none"), $("focus-card") && ($("focus-card").style.minHeight = "")
 });
 $("p-save-focus") && $("p-save-focus").addEventListener("click", async () => {
+    if (!await promptPinIfEnabled("lockFocusPresets")) return;
     var t = parseInt($("p-sw").value);
     var workVal = !isNaN(t) && t >= 1 ? t : 25;
     var s = parseInt($("p-sb").value);
@@ -1007,7 +1012,7 @@ async function initPopup() {
             if (privacyPanel) {
                 const isOpening = privacyPanel.style.display !== "block";
                 if (isOpening) {
-                    if (!await promptPinIfEnabled("lockPrivacy")) return;
+                    if (!await promptPinIfEnabled("lockSettings")) return;
                 }
                 privacyPanel.style.display = isOpening ? "block" : "none";
             }
@@ -1046,7 +1051,7 @@ async function initPopup() {
 
     if (btnResumeTracking) {
         btnResumeTracking.addEventListener("click", async () => {
-            if (!await promptPinIfEnabled("lockPrivacy")) return;
+            if (!await promptPinIfEnabled("lockSettings")) return;
             await msg("STOP_PRIVACY_MODE");
             updatePrivacyUI();
         });

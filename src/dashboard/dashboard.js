@@ -1,7 +1,7 @@
 import { uid, sanitizeDomain, formatTime12 } from "./modules/utils-helpers.js";
 import { getPresetName, catColor, catLabel, allCats, isDefaultSiteHidden } from "./modules/category-helpers.js";
 import { showEditPresetModal as showEditPresetModalModule } from "./modules/preset-editor.js";
-import { updDots, showPass, checkGate, promptPinIfEnabled, requirePin, initPinEventListeners } from "./modules/pin-security.js";
+import { updDots, showPass, promptPinIfEnabled, requirePin, initPinEventListeners } from "./modules/pin-security.js";
 
 var $ = function (e) {
     return document.getElementById(e)
@@ -1378,6 +1378,7 @@ async function loadSettings(preloadedSettings) {
 }
 
 async function loadAnalytics() {
+    if (!$("tab-analytics")?.classList.contains("act")) return;
     await loadCategories();
     const tabEl = $("atab-" + currentATab);
 
@@ -1792,27 +1793,124 @@ function getDays(e) {
     }
     return { days: t, labels: a };
 }
+let _settingsUnlockedByPin = false;
+let _tabSwitchPending = false;
+let _lockSaveQueue = Promise.resolve();
+
+const LOCK_TOGGLE_BINDINGS = [
+    { id: "lock-stop", key: "lockStop", defaultOn: true },
+    { id: "lock-rules", key: "lockRules", defaultOn: true },
+    { id: "lock-settings", key: "lockSettings", defaultOn: false },
+    { id: "lock-analytics", key: "lockAnalytics", defaultOn: false },
+    { id: "lock-danger", key: "lockDanger", defaultOn: true },
+    { id: "lock-adjust-time", key: "lockAdjustTime", defaultOn: true },
+    { id: "lock-focus-scheds", key: "lockFocusScheds", defaultOn: true },
+    { id: "lock-freetime", key: "lockFreetime", defaultOn: true },
+    { id: "lock-focus-presets", key: "lockFocusPresets", defaultOn: true },
+    { id: "lock-tweaks", key: "lockTweaks", defaultOn: true }
+];
+
+function initLockToggleAutoSave() {
+    LOCK_TOGGLE_BINDINGS.forEach(({ id, key }) => {
+        const el = $(id);
+        if (!el || el.dataset.lockWired) return;
+        el.dataset.lockWired = "1";
+        el.addEventListener("change", () => {
+            const desiredVal = !!el.checked;
+            _lockSaveQueue = _lockSaveQueue.then(async () => {
+                const curSettings = (await gSync(["settings"])).settings || {};
+                if (!curSettings.passcodeHash) {
+                    el.checked = false;
+                    return;
+                }
+                if (!desiredVal && !_settingsUnlockedByPin) {
+                    const ok = await requirePin(
+                        t_("verificationRequired") || "Verification Required",
+                        t_("enterPinToPerformAction") || "Enter your PIN to perform this action."
+                    );
+                    if (!ok) {
+                        el.checked = true;
+                        return;
+                    }
+                }
+                const latestSettings = (await gSync(["settings"])).settings || {};
+                latestSettings[key] = desiredVal;
+                await sSync({ settings: latestSettings });
+                if (key === "lockFreetime" && desiredVal) {
+                    window.__freeTimeUnlocked = false;
+                }
+                toast(t_("settingsSaved") || "Settings saved successfully", "ok");
+            }).catch((err) => {
+                console.error("[FF] Auto-save lock toggle error:", err);
+            });
+        });
+    });
+}
+
+async function switchMainTab(targetTab, { isInitial = false } = {}) {
+    if (!targetTab || _tabSwitchPending) return false;
+    const currentTab = document.querySelector(".nav-links .ni.act")?.getAttribute("data-tab") || null;
+    if (!isInitial && targetTab === currentTab) return true;
+
+    _tabSwitchPending = true;
+    try {
+        const s = (await gSync(["settings"])).settings || {};
+        if (targetTab === "analytics" && s.passcodeHash && s.lockAnalytics === true) {
+            const ok = await promptPinIfEnabled(
+                "lockAnalytics",
+                t_("analyticsLocked") || "Analytics Locked",
+                t_("enterPinToViewAnalytics") || "Enter your 6-digit PIN to view analytics."
+            );
+            if (!ok) return false;
+        } else if (targetTab === "settings" && s.passcodeHash && s.lockSettings === true) {
+            const ok = await promptPinIfEnabled(
+                "lockSettings",
+                t_("settingsLocked") || "Settings Locked",
+                t_("enterPinToAccessSettings") || "Enter your 6-digit PIN to access settings."
+            );
+            if (!ok) return false;
+            _settingsUnlockedByPin = true;
+        }
+
+        if (targetTab !== "settings") {
+            _settingsUnlockedByPin = false;
+        }
+
+        document.querySelectorAll(".nav-links .ni").forEach(button => {
+            const isTarget = button.getAttribute("data-tab") === targetTab;
+            button.classList.toggle("act", isTarget);
+            button.setAttribute("aria-selected", isTarget ? "true" : "false");
+            if (isTarget) button.setAttribute("aria-current", "page");
+            else button.removeAttribute("aria-current");
+        });
+        document.querySelectorAll(".tab").forEach(tabEl => {
+            tabEl.classList.toggle("act", tabEl.id === "tab-" + targetTab);
+        });
+        const fab = $("floating-save-btn");
+        if (fab) fab.style.display = targetTab === "settings" ? "block" : "none";
+
+        if ("analytics" === targetTab) loadAnalytics();
+        else if ("settings" === targetTab) loadExtendedSettings();
+        else if ("focus" === targetTab) { loadFocusUI(); loadWeeklyGoalSettings(); }
+        else if ("sitemanager" === targetTab) {
+            (async () => {
+                await Promise.all([loadRules(), loadCategories(), loadVisitedSites(), loadExtendedSettings()]);
+                renderCategories();
+                renderGranularBlocksUI();
+            })();
+        }
+        return true;
+    } finally {
+        _tabSwitchPending = false;
+    }
+}
+
 document.querySelectorAll(".nav-links .ni").forEach(e => {
     e.addEventListener("click", async () => {
         var t = e.getAttribute("data-tab");
         if (!t) return;
-        document.querySelectorAll(".nav-links .ni").forEach(button => {
-            button.classList.remove("act");
-            button.setAttribute("aria-selected", "false");
-            button.removeAttribute("aria-current");
-        });
-        document.querySelectorAll(".tab").forEach(e => e.classList.remove("act"));
-        e.classList.add("act");
-        e.setAttribute("aria-selected", "true");
-        e.setAttribute("aria-current", "page");
-        const targetTab = $("tab-" + t);
-        if (targetTab) targetTab.classList.add("act");
-        "analytics" === t && loadAnalytics();
-        "settings" === t && loadExtendedSettings();
-        "focus" === t && (loadFocusUI(), loadWeeklyGoalSettings());
-        "sitemanager" === t && (async () => { await Promise.all([loadRules(), loadCategories(), loadVisitedSites(), loadExtendedSettings()]); renderCategories(); renderGranularBlocksUI(); })();
-
-    })
+        await switchMainTab(t);
+    });
 }),
     // FF v6.8: Settings sub-tab switching
     document.querySelectorAll("[data-settab]").forEach(btn => {
@@ -3938,15 +4036,10 @@ async function loadExtendedSettings(preloadedSettings) {
             $("pin-setup-box").style.display = "none";
             $("pin-manage-box").style.display = "flex";
 
-            $("lock-stop") && ($("lock-stop").checked = !1 !== e.lockStop);
-            $("lock-rules") && ($("lock-rules").checked = !1 !== e.lockRules);
-            $("lock-freetime") && ($("lock-freetime").checked = !1 !== e.lockFreetime);
-            $("lock-focus-presets") && ($("lock-focus-presets").checked = !1 !== e.lockFocusPresets);
-            $("lock-focus-scheds") && ($("lock-focus-scheds").checked = !1 !== e.lockFocusScheds);
-            $("lock-danger") && ($("lock-danger").checked = !1 !== e.lockDanger);
-            $("lock-tweaks") && ($("lock-tweaks").checked = !1 !== e.lockTweaks);
-            $("lock-privacy") && ($("lock-privacy").checked = !1 !== e.lockPrivacy);
-            $("lock-adjust-time") && ($("lock-adjust-time").checked = !1 !== e.lockAdjustTime);
+            LOCK_TOGGLE_BINDINGS.forEach(({ id, key, defaultOn }) => {
+                const el = $(id);
+                if (el) el.checked = defaultOn ? (e[key] !== false) : (e[key] === true);
+            });
         } else {
             var a;
             setSafeHTML($("pin-status-badge"), `${FlowIcons.get("lock-sm", { size: 13, style: "margin-right:4px;flex-shrink:0;" })}Not Set`);
@@ -4162,15 +4255,10 @@ if (btnSaveSetEl) {
             e.language = newLang;
 
             if (e.passcodeHash) {
-                if ($("lock-stop")) e.lockStop = !1 !== $("lock-stop").checked;
-                if ($("lock-rules")) e.lockRules = !1 !== $("lock-rules").checked;
-                if ($("lock-freetime")) e.lockFreetime = !1 !== $("lock-freetime").checked;
-                if ($("lock-focus-presets")) e.lockFocusPresets = $("lock-focus-presets").checked;
-                if ($("lock-focus-scheds")) e.lockFocusScheds = $("lock-focus-scheds").checked;
-                if ($("lock-danger")) e.lockDanger = !1 !== $("lock-danger").checked;
-                if ($("lock-tweaks")) e.lockTweaks = !1 !== $("lock-tweaks").checked;
-                if ($("lock-privacy")) e.lockPrivacy = !1 !== $("lock-privacy").checked;
-                if ($("lock-adjust-time")) e.lockAdjustTime = !1 !== $("lock-adjust-time").checked;
+                LOCK_TOGGLE_BINDINGS.forEach(({ id, key }) => {
+                    const el = $(id);
+                    if (el) e[key] = !!el.checked;
+                });
             }
             await sSync({ settings: e });
             if (langChanged) {
@@ -4225,6 +4313,7 @@ btnRemovePin && btnRemovePin.addEventListener("click", async () => {
         await sSync({
             settings: e
         });
+        _settingsUnlockedByPin = false;
         toast(t_("pinRemoved") || "PIN Removed", "ok");
         loadExtendedSettings();
     }
@@ -4305,10 +4394,6 @@ btnRemovePin && btnRemovePin.addEventListener("click", async () => {
             $("btn-save-set").click();
         }
     });
-    document.querySelectorAll(".ni[data-tab]").forEach(tab => tab.addEventListener("click", () => {
-        _fab.style.display = tab.getAttribute("data-tab") === "settings" ? "block" : "none";
-    }));
-    if (window.location.hash === "#settings") _fab.style.display = "block";
 })();
 
 var _origRF = renderFocus,
@@ -4382,38 +4467,45 @@ renderFocus = function (e, t) {
     hideAnalyticsHeader();
     upgradeAllSettingsSelects();
     const e = await msg("GET_AUTO_CATEGORIES");
-    e && e.autoCategories && (AUTO_CATEGORIES = e.autoCategories), await checkGate();
+    e && e.autoCategories && (AUTO_CATEGORIES = e.autoCategories);
+    initLockToggleAutoSave();
     // Bug #5 fix: fetch settings once and share with loadSettings
     const _sharedSettings = (await gSync(["settings"])).settings || {};
     await loadSettings(_sharedSettings);
 
-    // Find active tab from hash (default to analytics)
-    let initialTab = "analytics";
+    // Find active tab from hash (default to analytics, or focus when analytics is locked)
     const rawHash = window.location.hash.replace("#", "");
     const hashParts = rawHash.split("?");
     const hash = hashParts[0];
     const query = hashParts[1] || "";
-    if (["analytics", "focus", "sitemanager", "settings"].includes(hash)) {
-        initialTab = hash;
-    }
+    const validTabs = ["analytics", "focus", "sitemanager", "settings"];
+    const hasExplicitTab = validTabs.includes(hash);
+    const analyticsLocked = !!(_sharedSettings.passcodeHash && _sharedSettings.lockAnalytics === true);
+    const initialTab = hasExplicitTab ? hash : (analyticsLocked ? "focus" : "analytics");
 
     if (query || window.location.search) {
         const params = new URLSearchParams(window.location.search || query);
         window.__glowPresetId = params.get("preset") || params.get("glow") || "";
     }
 
-    document.querySelectorAll(".ni").forEach(b => {
-        if (b.getAttribute("data-tab") === initialTab) b.classList.add("act");
-        else b.classList.remove("act");
-    });
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("act"));
-    const initTabEl = $("tab-" + initialTab);
-    if (initTabEl) initTabEl.classList.add("act");
+    const opened = await switchMainTab(initialTab, { isInitial: true });
+    if (!opened) {
+        await switchMainTab("focus", { isInitial: true });
+        if (window.location.hash) {
+            history.replaceState(null, "", "#focus");
+        }
+    }
 
-    if ("analytics" === initialTab) loadAnalytics();
-    else if ("settings" === initialTab) loadExtendedSettings();
-    else if ("focus" === initialTab) { loadFocusUI(); loadWeeklyGoalSettings(); }
-    else if ("sitemanager" === initialTab) { (async () => { await Promise.all([loadRules(), loadCategories(), loadVisitedSites(), loadExtendedSettings()]); renderCategories(); renderGranularBlocksUI(); })(); }
+    window.addEventListener("hashchange", async () => {
+        const nextHash = window.location.hash.replace("#", "").split("?")[0];
+        if (validTabs.includes(nextHash)) {
+            const ok = await switchMainTab(nextHash);
+            if (!ok) {
+                const activeTab = document.querySelector(".nav-links .ni.act")?.getAttribute("data-tab") || "focus";
+                history.replaceState(null, "", "#" + activeTab);
+            }
+        }
+    });
 }();
 // ============================================================
 // FF v4.7 — Backup/Restore + Cool-downs wiring
@@ -6328,12 +6420,12 @@ document.body.appendChild(overlay);
 
                 const state = await msg("GET_PRIVACY_STATE");
                 if (state && state.active) {
-                    if (!await promptPinIfEnabled("lockPrivacy")) return;
+                    if (!await promptPinIfEnabled("lockSettings")) return;
                     await msg("STOP_PRIVACY_MODE");
                     window.updateDashboardPrivacyUI();
                     toast(t_("trackingResumed"), "ok");
                 } else {
-                    if (!await promptPinIfEnabled("lockPrivacy")) return;
+                    if (!await promptPinIfEnabled("lockSettings")) return;
                     modal && modal.classList.remove("hide");
                 }
             });

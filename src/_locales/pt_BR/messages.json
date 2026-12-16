@@ -3155,5 +3155,11 @@
   },
   "enterNewPin": {
     "message": "Digite seu novo PIN de 4 a 6 dígitos"
+  },
+  "analyticsLocked": {
+    "message": "Análises Bloqueadas"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "Digite seu PIN de 6 dígitos para ver as análises."
   }
 }

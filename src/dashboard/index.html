@@ -31,7 +31,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
         <div class="nav-links" role="tablist">
-          <button class="ni act" id="tab-btn-analytics" data-tab="analytics" role="tab" aria-selected="true" aria-controls="tab-analytics" aria-current="page">
+          <button class="ni" id="tab-btn-analytics" data-tab="analytics" role="tab" aria-selected="false" aria-controls="tab-analytics">
             <span class="nic"><span data-icon="analytics" data-icon-size="20"></span></span>
             <span data-i18n="analytics">Analytics</span>
           </button>
@@ -83,7 +83,7 @@
   </div>
 
   <main class="main">
-    <section class="tab act" id="tab-analytics" role="tabpanel" aria-labelledby="tab-btn-analytics">
+    <section class="tab" id="tab-analytics" role="tabpanel" aria-labelledby="tab-btn-analytics">
       <div class="ph">
         <div>
           <h1 class="ptit" data-i18n="analytics">Analytics</h1>
@@ -979,12 +979,6 @@
                 </div>
                 <div class="trow">
                   <div>
-                    <label for="lock-extend" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockTimerExtend">Lock Timer Extension (+5m)</label>
-                    <div class="tdesc" data-i18n="lockTimerExtendDesc">Require PIN to extend a focus session.</div>
-                  </div><label class="tog tog-lg"><input type="checkbox" id="lock-extend" /><span class="ttrack"></span></label>
-                </div>
-                <div class="trow">
-                  <div>
                     <label for="lock-rules" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockRulesMod">Lock Rule Creation/Deletion</label>
                     <div class="tdesc" data-i18n="lockRulesModDesc">Require PIN to add, edit, or delete blocking rules.</div>
                   </div><label class="tog tog-lg"><input type="checkbox" id="lock-rules" /><span class="ttrack"></span></label>
@@ -1013,11 +1007,29 @@
                     <div class="tdesc" data-i18n="lockAdjustTimeDesc">Require PIN to manually adjust or scrub tracked time in daily breakdown.</div>
                   </div><label class="tog tog-lg"><input type="checkbox" id="lock-adjust-time" /><span class="ttrack"></span></label>
                 </div>
-                <div class="trow" style="border-bottom:none; padding-bottom:0;">
+                <div class="trow">
                   <div>
                     <label for="lock-focus-scheds" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockFocusScheds">Lock Focus Schedules</label>
                     <div class="tdesc" data-i18n="lockFocusSchedsDesc">Require PIN to add, edit, or remove recurring automated focus schedules.</div>
                   </div><label class="tog tog-lg"><input type="checkbox" id="lock-focus-scheds" /><span class="ttrack"></span></label>
+                </div>
+                <div class="trow">
+                  <div>
+                    <label for="lock-freetime" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockFreeTime">Lock Free-time Hours</label>
+                    <div class="tdesc" data-i18n="lockFreeTimeDesc">Require PIN to add, edit, or remove scheduled free-time slots.</div>
+                  </div><label class="tog tog-lg"><input type="checkbox" id="lock-freetime" /><span class="ttrack"></span></label>
+                </div>
+                <div class="trow">
+                  <div>
+                    <label for="lock-focus-presets" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockFocusPresets">Lock Editing Focus Presets</label>
+                    <div class="tdesc" data-i18n="lockFocusPresetsDesc">Require PIN to modify or delete customized focus presets.</div>
+                  </div><label class="tog tog-lg"><input type="checkbox" id="lock-focus-presets" /><span class="ttrack"></span></label>
+                </div>
+                <div class="trow" style="border-bottom:none; padding-bottom:0;">
+                  <div>
+                    <label for="lock-tweaks" class="tlbl" style="font-size:14px; cursor:pointer; display:block;" data-i18n="lockAdvancedTweaks">Lock Advanced Site Tweaks</label>
+                    <div class="tdesc" data-i18n="lockAdvancedTweaksDesc">Require PIN to access custom styles, script injections, or advanced tweaks.</div>
+                  </div><label class="tog tog-lg"><input type="checkbox" id="lock-tweaks" /><span class="ttrack"></span></label>
                 </div>
               </div>
             </div>

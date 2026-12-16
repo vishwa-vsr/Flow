@@ -3208,5 +3208,11 @@
   },
   "enterNewPin": {
     "message": "請輸入您的新 4-6 位 PIN 碼"
+  },
+  "analyticsLocked": {
+    "message": "分析已鎖定"
+  },
+  "enterPinToViewAnalytics": {
+    "message": "請輸入您的 6 位數 PIN 碼以查看分析。"
   }
 }
